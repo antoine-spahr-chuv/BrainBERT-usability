@@ -1,0 +1,69 @@
+# Complete configuration for the Gemma inference job for HPC submission
+# This file defines SLURM resources and environment.
+
+# ============================================================================
+# SLURM Configuration
+# ============================================================================
+# These options are passed directly to sbatch.
+# You can add any valid SLURM option here.
+
+slurm_options:
+  # Project account (REQUIRED - replace with your account)
+  account: "your account name for CSCS"
+  
+  # Job identification
+  job-name: "your job name"
+  
+  # Resource allocation
+  time: "00:15:00"          # Max runtime (HH:MM:SS)
+  nodes: 1
+  ntasks-per-node: 1
+  
+  # --- GPU Configuration ---
+  # To run on a GPU node at CSCS, it is best practice to specify both a
+  # constraint and the number of GPUs (Generic Resources - GRES).
+  # `constraint: "gpu"` routes the job to a node with GPUs.
+  # `gres: "gpu:4"` requests 4 GPUs on that node.
+  # constraint: "gpu"
+  # gres: "gpu:4"
+  gpus-per-node: 4
+  
+  # CPUs per task should be chosen based on the number of GPUs.
+  # On a system like Clariden, there are 72 CPUs per GPU (288 for 4 GPUs).
+  cpus-per-task: 288
+  
+  # Output configuration
+  output: "logs/slurm-%x-%j.out"  # %x = job name, %j = job ID
+  error: "logs/slurm-%x-%j.err"
+
+
+# ============================================================================
+# Environment Variables
+# ============================================================================
+# These are exported in the job environment before running the script.
+
+environment_variables:  {}
+
+# ============================================================================
+# Container Configuration
+# ============================================================================
+# Path to the container environment definition.
+# This is relative to the script directory.
+
+container:
+  environment_file: "../../../container/environment.toml"  # Path to the container environment definition file
+
+
+# ============================================================================
+# Notes
+# ============================================================================
+# Use this section to document the purpose of this specific configuration.
+
+metadata:
+  description: "Job description"
+  created_by: "Your Name"
+  created_at: "today's date"
+  tags:
+    - "tag1"
+    - "tag2"
+    - "tag3"

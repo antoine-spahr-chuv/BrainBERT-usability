@@ -1,8 +1,32 @@
-**/__pycache__
-**/.ipynb_checkpoints
-build_deps*
-outputs
-pretrained_weights*
-pretrain_data*
-venv*
-.vscode
+# Common Python folders
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# IDE folders
+.vscode/
+.idea/
+
+# Local build/tool directories
+python_build/
+
+# CSCS specific
+*.sif
+images/
+*.sqsh
+
+# logs
+logs/
+
+# secrets
+secrets.yaml
+
+# notes
+.notes.md

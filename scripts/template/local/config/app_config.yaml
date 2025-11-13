@@ -1,0 +1,13 @@
+# ============================================================================
+# Application Configuration
+# ============================================================================
+# These parameters are passed to your Python script (main.py).
+
+resolvers:
+  # <resolver_name>: <import_path_to_resolver_callable>
+  eval: 'builtins.eval'
+
+arg1: "value1"
+arg2: "value2"
+
+# TODO add other config here

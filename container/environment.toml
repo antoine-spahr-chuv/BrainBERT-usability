@@ -1,0 +1,55 @@
+# CSCS Container Engine Environment Definition File (EDF)
+# This file tells the Container Engine how to run your container on the HPC cluster.
+# Documentation: https://docs.cscs.ch/environments/container-engine/
+
+# The container image to use
+# After building with build.sh, update this to point to your image
+image = "/iopsstor/scratch/cscs/aspahr/gcs-detection-cscs-poc/images/cscs-ml-pytorch-25.06.sqsh"
+
+# Mount points: Connect host directories to container paths
+# Format: "host_path:container_path:options"
+# Options: ro (read-only), rw (read-write)
+mounts = [
+    # Mount your scratch space (where your code lives)
+    "${SCRATCH}:/scratch:rw",
+    
+    # Mount HuggingFace cache for model downloads
+    "${SCRATCH}/huggingface:/root/.cache/huggingface:rw",
+    
+    # If you have shared datasets, mount them read-only
+    # "/capstor/scratch/cscs/shared/datasets:/datasets:ro",
+]
+
+# Working directory inside the container
+workdir = "/scratch"
+
+# Whether to run as the current user (recommended for writing files)
+# If false, runs as root inside container
+# runAsUser = true # This key is not recognized by Pyxis and has been removed.
+
+# Additional options
+# Uncomment if you need specific capabilities
+# writable = false  # Make container filesystem read-only for security
+
+[annotations]
+# This enables NCCL installed in the container to make effective use of the Slingshot interconnect on Alps by 
+# interfacing with the AWS OFI NCCL plugin with libfabric. While not strictly needed for single node workloads, it is 
+# good practice to keep it always on.
+com.hooks.aws_ofi_nccl.enabled = "true" 
+
+com.hooks.aws_ofi_nccl.variant = "cuda12"
+
+[env]
+# This makes NCCL output debug info during initialization, which can be useful to spot communication-related issues in a
+# distributed scenario (see later tutorials). Subsystems with debug log can be configured with NCCL_DEBUG_SUBSYS.
+NCCL_DEBUG = "INFO" 
+
+# Avoid writing JITed binaries to the (distributed) file system, which could lead to performance issues.
+CUDA_CACHE_DISABLE = "1" 
+
+# Async error handling when an exception is observed in NCCL watchdog: aborting NCCL communicator and tearing down
+# process upon error
+TORCH_NCCL_ASYNC_ERROR_HANDLING = "1" 
+
+# Disable GPU support in MPICH, as it can lead to deadlocks when using together with NCCL
+MPICH_GPU_SUPPORT_ENABLED = "0"

@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "template_job"
+version = "0.1.0"
+description = "A Poetry environment for local development of the template job. Not a distributable package."
+authors = [
+    "Your Name <your.name@example.com>",
+]
+readme = "../../README.md"
+
+[tool.poetry.dependencies]
+# Add your dependencies here
+python = ">=3.11"
+omegaconf = ">=2.3.0"
+
+# Link to the local, editable local library
+my_package = {path = "../../../libs/my_package", develop = true}
+
+[tool.poetry.group.dev.dependencies]
+# The build-system table is a standard part of the PEP 517/518 packaging format
+# and is required for Poetry to manage the project, even if it is not meant
+# to be distributed as a package.
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

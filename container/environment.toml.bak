@@ -1,0 +1,37 @@
+# CSCS Container Engine Environment Definition File (EDF)
+# This file tells the Container Engine how to run your container on the HPC cluster.
+# Documentation: https://docs.cscs.ch/environments/container-engine/
+
+# The container image to use
+# After building with build.sh, update this to point to your image
+image = "oci-archive:/iopsstor/scratch/cscs/aspahr/gcs-detection-cscs-poc/images/cscs-ml-pytorch-25.06.tar"
+
+# Container type
+type = "oci"
+
+# Mount points: Connect host directories to container paths
+# Format: "host_path:container_path:options"
+# Options: ro (read-only), rw (read-write)
+mounts = [
+    # Mount your scratch space (where your code lives)
+    "$SCRATCH:/scratch:rw",
+    
+    # Mount HuggingFace cache for model downloads
+    "$SCRATCH/huggingface:/root/.cache/huggingface:rw",
+    
+    # If you have shared datasets, mount them read-only
+    # "/capstor/scratch/cscs/shared/datasets:/datasets:ro",
+]
+
+# Working directory inside the container
+workdir = "/scratch"
+
+# Whether to run as the current user (recommended for writing files)
+# If false, runs as root inside container
+runAsUser = true
+
+# Additional options
+# Uncomment if you need specific capabilities
+# writable = false  # Make container filesystem read-only for security
+# nvidia = true     # Explicitly enable NVIDIA GPU support (usually automatic)
+

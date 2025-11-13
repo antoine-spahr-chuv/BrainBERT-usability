@@ -1,0 +1,8 @@
+[virtualenvs]
+# This setting allows the virtual environment to access packages installed
+# in the global system Python. This is crucial for using the NVIDIA-provided,
+# GPU-enabled PyTorch from the base container image, rather than installing
+
+# an incompatible version from PyPI.
+system-site-packages = true
+
